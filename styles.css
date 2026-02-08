@@ -1,0 +1,107 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  color: #000;
+}
+
+.layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "header header"
+    "nav nav"
+    "content sidebar"
+    "footer footer";
+  gap: 12px;
+  padding: 12px;
+}
+
+.header {
+  grid-area: header;
+  background-color: #ffffff;
+  padding: 16px;
+  border: 1px solid #ddd;
+}
+
+.subtitle {
+  color: #444;
+}
+
+.ramadan-note {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+}
+
+.nav {
+  grid-area: nav;
+  background-color: #ffffff;
+  padding: 10px;
+  border: 1px solid #ddd;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  text-decoration: none;
+  padding: 6px 10px;
+  background-color: #eaeaea;
+  color: #000;
+}
+
+.content {
+  grid-area: content;
+  display: grid;
+  gap: 12px;
+}
+
+.card {
+  background-color: #ffffff;
+  padding: 14px;
+  border: 1px solid #ddd;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 10px;
+  background-color: #333;
+  color: #fff;
+  text-decoration: none;
+}
+
+.sidebar {
+  grid-area: sidebar;
+  background-color: #ffffff;
+  padding: 14px;
+  border: 1px solid #ddd;
+}
+
+.footer {
+  grid-area: footer;
+  background-color: #ffffff;
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "nav"
+      "content"
+      "sidebar"
+      "footer";
+  }
+}
